@@ -174,7 +174,7 @@ function showInstallHelp() {
 }
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;document.querySelector('#install-app').hidden=false;});
 document.addEventListener('DOMContentLoaded',()=>{
-    $('#theme-toggle').onclick=()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;localWrite('holy-theme-v2',theme);document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#14161c':'#f7f8fa');};
+    $('#theme-toggle').onclick=()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;localWrite('holy-theme-v2',theme);document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#0E0D0D':'#F6F3EE');};
     $('#menu-toggle').onclick=event=>{event.stopPropagation();if(window.matchMedia('(max-width:720px)').matches){const open=document.body.classList.toggle('menu-open');$('#menu-toggle').setAttribute('aria-expanded',String(open));}else{const collapsed=document.documentElement.classList.toggle('nav-collapsed');localWrite('holy-nav-collapsed',collapsed);$('#menu-toggle').setAttribute('aria-expanded',String(!collapsed));}};
     document.addEventListener('click',event=>{if(document.body.classList.contains('menu-open')&&!event.target.closest('.topbar')){document.body.classList.remove('menu-open');$('#menu-toggle').setAttribute('aria-expanded','false');}});
     $('#menu-toggle').setAttribute('aria-expanded',String(!window.matchMedia('(max-width:720px)').matches&&!document.documentElement.classList.contains('nav-collapsed')));

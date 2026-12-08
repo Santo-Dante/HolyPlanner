@@ -28,7 +28,7 @@ const iconPaths = {
     chevron: '<path d="m9 5 7 7-7 7"/>',
 };
 function uiIcon(name, extraClass='') {
-    return `<svg class="ui-icon ${extraClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.repeat}</svg>`;
+    return `<svg class="ui-icon ${extraClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.repeat}</svg>`;
 }
 function calendarLogo() {
     return '<svg class="calendar-logo" viewBox="0 0 44 44" aria-hidden="true"><path fill="#4285f4" d="M6 1h32a5 5 0 0 1 5 5v31L32 43H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5Z"/><path fill="#fff" d="M10 10h25v25H10Z"/><path fill="#34a853" d="M10 35h25l-4 8H10Z"/><path fill="#fbbc04" d="M35 10h8v25h-8Z"/><path fill="#ea4335" d="m35 35 8-1-11 9Z"/><path fill="#1967d2" d="M1 10h9v25H1Z"/><text x="22" y="29" text-anchor="middle" font-size="19" font-family="Arial,sans-serif" font-weight="700" fill="#4285f4">31</text></svg>';

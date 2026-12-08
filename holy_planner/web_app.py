@@ -15,6 +15,8 @@ from urllib.parse import urlsplit
 
 from .backend import Api
 from . import investidor10
+
+mimetypes.add_type('font/woff2', '.woff2')
 FRONTEND = Path(__file__).resolve().parent.parent / 'frontend'
 METHODS = {
     'snapshot', 'calendar_month', 'save', 'delete', 'toggle_task', 'toggle_routine',

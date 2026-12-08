@@ -1,0 +1,242 @@
+/* Holy Planner — identidade visual Holy Insanity (manual "Holy Insanity").
+   Preto Relíquia e Osso fazem quase todo o trabalho; Ouro Auréola é o destaque; Sangue só para alertas.
+   Cinzel (títulos, sempre em maiúsculas), Inter (texto), JetBrains Mono (detalhes técnicos). Carregado por último. */
+@font-face{font-family:"Cinzel";src:url(fonts/Cinzel-Variable.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/JetBrainsMono-Variable.woff2) format("woff2");font-weight:100 800;font-display:swap}
+
+/* Cores oficiais do manual */
+:root{
+  --hi-preto:#0E0D0D;--hi-osso:#F2EEE6;--hi-pergaminho:#F6F3EE;--hi-ouro:#C9A55A;--hi-sangue:#9E1B2C;--hi-cinza:#5C5853;
+  --font-display:"Cinzel","Times New Roman",serif;
+  --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  /* Marca angular: cantos quase retos */
+  --radius-sm:2px;--radius-md:3px;--radius-lg:4px;--radius-pill:999px;--radius-button:2px;
+  --tracking-display:.14em;--tracking-label:.12em;
+}
+
+/* Tema claro: Pergaminho de fundo, cartões brancos, texto Preto Relíquia e Cinza Brasa */
+:root,:root[data-theme=light]{
+  color-scheme:light;
+  --surface:var(--hi-pergaminho);--surface-raised:#FFFFFF;--surface-sunken:var(--hi-osso);
+  --ink:var(--hi-preto);--ink-muted:var(--hi-cinza);--line-soft:#E2DDD4;--line-strong:#948F87;
+  --ouro:var(--hi-ouro);                 /* fios, auréola, preenchimentos */
+  --ouro-text:#7D5F22;                   /* ouro escurecido para texto sobre claro (contraste AA) */
+  --ouro-soft:#EFE6D2;
+  --halo:var(--hi-preto);                /* manual: no claro, o símbolo é todo preto */
+  --primary-bg:var(--hi-preto);--on-primary:var(--hi-osso);
+  --done-bg:var(--hi-preto);--on-done:var(--hi-osso);
+  --danger:var(--hi-sangue);--danger-text:var(--hi-sangue);--danger-soft:#F3E1E2;
+  --focus:var(--hi-preto);
+  --shadow-card:none;
+  --shadow-float:0 18px 40px rgba(14,13,13,.18);
+}
+/* Tema escuro (padrão): Preto Relíquia de fundo, texto Osso, ouro como destaque */
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --surface:var(--hi-preto);--surface-raised:#161514;--surface-sunken:#090808;
+  --ink:var(--hi-osso);--ink-muted:#A39F99;--line-soft:#2A2826;--line-strong:#6E6A64;
+  --ouro:var(--hi-ouro);--ouro-text:var(--hi-ouro);--ouro-soft:#2A2419;
+  --halo:var(--hi-ouro);                 /* manual: Osso e ouro sobre o preto */
+  --primary-bg:var(--hi-ouro);--on-primary:var(--hi-preto);
+  --done-bg:var(--hi-ouro);--on-done:var(--hi-preto);
+  /* Sangue nunca vira texto sobre o preto: no escuro ele aparece como fundo, e o texto de alerta usa um tom claro dele */
+  --danger:var(--hi-sangue);--danger-text:#E07A86;--danger-soft:#2B1215;
+  --focus:var(--hi-ouro);
+  --shadow-card:none;
+  --shadow-float:0 18px 44px rgba(0,0,0,.7);
+}
+
+/* Variáveis antigas do app (e do tema anterior roxo/verde) apontando para a nova marca */
+:root,:root[data-theme=light],:root[data-theme=dark]{
+  --bg:var(--surface);--panel:var(--surface-raised);--line:var(--line-soft);--text:var(--ink);--muted:var(--ink-muted);
+  --green:var(--ouro-text);--accent:var(--ouro-text);--soft:var(--ouro-soft);--mint:var(--ouro-soft);--shadow:var(--shadow-card);
+  --roxo:var(--primary-bg);--roxo-soft:var(--ouro-soft);--roxo-strong:var(--ouro-text);--on-roxo:var(--on-primary);
+  --verde:var(--done-bg);--verde-soft:var(--ouro-soft);--verde-strong:var(--ouro-text);--on-accent:var(--on-done);
+  --treino:var(--ink-muted);--treino-soft:var(--surface-sunken);--treino-strong:var(--ink);
+  --projetos:var(--ink-muted);--projetos-soft:var(--surface-sunken);--projetos-strong:var(--ink);
+  --glow-verde:0 0 0 3px color-mix(in srgb,var(--ouro) 30%,transparent);
+}
+/* Séries dos gráficos de planejamento: só a paleta da marca e tons derivados dela */
+:root,:root[data-theme=light]{--plan-0:var(--hi-preto);--plan-1:#9C7A33;--plan-2:var(--hi-sangue);--plan-3:var(--hi-cinza);--plan-4:#C9A55A;--plan-5:#B3ADA3;--plan-capital:#B3ADA3;--plan-wallet:var(--hi-preto)}
+:root[data-theme=dark]{--plan-0:var(--hi-ouro);--plan-1:var(--hi-osso);--plan-2:#E07A86;--plan-3:#A39F99;--plan-4:#8C7340;--plan-5:#6E6A64;--plan-capital:#6E6A64;--plan-wallet:var(--hi-osso)}
+
+body{font-family:var(--font-sans);font-size:15px;line-height:1.5;background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+::selection{background:color-mix(in srgb,var(--ouro) 35%,transparent)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Tipografia: Cinzel em maiúsculas com espaçamento aberto para títulos; Inter para números e texto; Mono para o técnico */
+h1,h2,h3,dialog h2,.empty strong{font-family:var(--font-display);text-transform:uppercase;letter-spacing:var(--tracking-display);font-weight:600}
+.overview-number,.stat-number,.balance-value{font-family:var(--font-sans);font-weight:600;letter-spacing:-.02em}
+.overview-number,.stat-number,.balance-value,.finance-stats .stat-number,.count-pill,.timer-value,.timer-ring strong{font-variant-numeric:tabular-nums}
+.timer-value,.timer-ring strong{font-family:var(--font-mono);font-weight:500;letter-spacing:-.02em}
+kbd,code,.version,.mono{font-family:var(--font-mono)}
+kbd{border-radius:var(--radius-sm)}
+
+/* Barra lateral */
+.topbar{background:var(--surface-sunken);border-right:1px solid var(--line-soft)}
+:root[data-theme=dark] .topbar{background:var(--surface)}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:30px;padding:2px 8px;color:var(--ink);text-decoration:none}
+.brand-mark{width:auto;height:42px;flex:none;color:var(--ink)}
+.brand-mark .halo{fill:var(--halo)}
+.brand-mark .body{fill:currentColor}
+.brand-word{display:flex;flex-direction:column;gap:3px;padding-left:14px;border-left:1px solid var(--line-strong);font-family:var(--font-display);text-transform:uppercase;line-height:1;color:var(--ink);height:auto;width:auto}
+.brand-word b{font-size:21px;font-weight:700;letter-spacing:.16em}
+.brand-word small{font-size:10.5px;font-weight:500;letter-spacing:.42em;color:var(--ink-muted)}
+.topbar nav button{border-radius:var(--radius-sm);font-weight:500;font-size:14px;color:var(--ink-muted);position:relative}
+.topbar nav button.active{background:var(--ouro-soft);color:var(--ink);font-weight:600}
+.topbar nav button.active:before{display:block!important;content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--ouro);border-radius:0}
+.topbar nav button.active .ui-icon,.topbar nav button.active [data-icon] svg{color:var(--ouro-text)}
+.topbar nav button:hover:not(.active){background:var(--surface-raised);color:var(--ink)}
+/* Separador do menu: fio com losango, como o ornamento sob a assinatura */
+.nav-sep{position:relative;background:none!important;border:0!important;height:1px;overflow:visible}
+.nav-sep:before{content:"";position:absolute;left:0;right:0;top:0;border-top:1px solid color-mix(in srgb,var(--ouro) 55%,transparent)}
+.nav-sep:after{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;margin-left:-3px;background:var(--ouro);transform:rotate(45deg)}
+.global-search,.global-search:focus-within{background:var(--surface-raised);border-color:var(--line-soft);border-radius:var(--radius-md)}
+#menu-toggle{border-radius:var(--radius-sm)}
+#menu-toggle:hover{background:var(--surface-raised);color:var(--ink)}
+.workspace-bar{border-bottom-color:var(--line-soft)}
+
+/* Título da tela */
+.heading .eyebrow,#date-label,.eyebrow{font-family:var(--font-sans);font-size:12px;letter-spacing:var(--tracking-label);text-transform:uppercase;font-weight:500;color:var(--ink-muted)}
+.heading h1{font-size:34px;line-height:42px;font-weight:600;letter-spacing:.1em}
+#subtitle{color:var(--ink-muted)}
+
+/* Títulos de cartões e painéis em Cinzel pequeno */
+.panel h2,.panel h3,.panel-head h2,.section-head h2,.google-title strong{font-size:14px;letter-spacing:.14em;font-weight:600}
+
+/* Botões: retos, rótulo em Inter; um primário por tela */
+.primary,.secondary,.danger,.outline-button,.banner-button,.text-button{border-radius:var(--radius-button)}
+.primary,.secondary,.danger,.outline-button{min-height:42px;padding:0 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background-color .12s ease,border-color .12s ease,color .12s ease,filter .12s ease}
+.primary{background:var(--primary-bg);border:1px solid var(--primary-bg);color:var(--on-primary)}
+.primary:hover{background:var(--primary-bg);filter:brightness(1.12)}
+:root[data-theme=light] .primary:hover{filter:none;background:#2A2826;border-color:#2A2826}
+.secondary{background:transparent;border:1px solid var(--line-strong);color:var(--ink)}
+.secondary:hover{background:var(--ouro-soft);border-color:var(--ouro);color:var(--ink)}
+.danger{background:transparent;border:1px solid var(--danger);color:var(--danger-text)}
+.danger:hover{background:var(--danger);color:var(--hi-osso)}
+.outline-button,#google-sync{background:transparent;border:1px solid var(--ouro);color:var(--ouro-text)}
+.text-button{color:var(--ouro-text)}
+.icon,.settings-button{border-radius:var(--radius-sm)}
+.heading .primary{min-height:44px;padding:0 22px}
+.quick-button{text-transform:none;letter-spacing:0}
+
+/* Superfícies: planas, com fio de 1 px (sem sombras, como no manual) */
+.panel,.project,.stat,.overview-stat,.note-card,.finance-card,.finance-chart,.budget-card,.investment-card,.google-panel,#google-slot .google-panel,.calendar-panel,.kanban-column,.plan-chart-panel,.finance-balance{border-radius:var(--radius-lg)}
+.panel,.project,.stat,.overview-stat,.note-card,.finance-card,.finance-chart,.budget-card,.investment-card,.google-panel{background:var(--surface-raised);border:1px solid var(--line-soft);box-shadow:none}
+:root[data-theme=dark] .panel,:root[data-theme=dark] .project,:root[data-theme=dark] .stat,:root[data-theme=dark] .overview-stat,:root[data-theme=dark] .note-card,:root[data-theme=dark] .finance-card,:root[data-theme=dark] .finance-chart,:root[data-theme=dark] .budget-card,:root[data-theme=dark] .investment-card,:root[data-theme=dark] .google-panel{border-color:var(--line-soft)}
+.kanban-column{background:var(--surface-sunken);border-color:var(--line-soft)}
+.panel-bottom{background:transparent}
+.finance-balance{background:var(--surface-raised);border:1px solid var(--line-soft);border-top:2px solid var(--ouro);box-shadow:none}
+.finance-balance .eyebrow{color:var(--ink-muted)}
+.finance-balance h2{color:var(--ink)}
+dialog{background:var(--surface-raised);border:1px solid var(--line-soft);border-top:2px solid var(--ouro);border-radius:var(--radius-lg);box-shadow:var(--shadow-float)}
+dialog::backdrop{background:rgba(9,8,8,.72)}
+dialog h2{font-size:17px}
+
+/* Campos */
+.toolbar input,.toolbar select,input,select,textarea{background:var(--surface-raised);color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--radius-md);font-size:14px;font-family:var(--font-sans)}
+input::placeholder,textarea::placeholder{color:var(--ink-muted);opacity:.8}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--done-bg)}
+
+/* Tarefas e hábitos: caixa reta; concluído em ouro (escuro) ou preto (claro) */
+.check{border-radius:var(--radius-sm)!important;border:1.5px solid var(--line-strong)!important;background:transparent!important;color:var(--on-done)!important;width:22px;height:22px;min-width:22px;min-height:22px;transition:background-color .15s ease,border-color .15s ease}
+.check:hover{border-color:var(--ouro)!important}
+.check.done{background:var(--done-bg)!important;border-color:var(--done-bg)!important}
+.task-row,.routine-row{font-size:14px}
+.row-title{font-size:15px}
+.row-meta{font-size:12px;color:var(--ink-muted)}
+.task-row:has(.check.done) .row-title,.routine-row:has(.check.done) .row-title{color:var(--ink-muted);text-decoration:line-through;text-decoration-thickness:1px}
+
+/* Etiquetas */
+.badge{border-radius:var(--radius-sm);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;background:var(--surface-sunken);color:var(--ink-muted);border:1px solid var(--line-soft)}
+.badge.high{background:var(--danger-soft);color:var(--danger-text);border-color:color-mix(in srgb,var(--danger) 40%,transparent)}
+.badge.progress{background:var(--ouro-soft);color:var(--ouro-text);border-color:transparent}
+.count-pill,.subtle-pill{border-radius:var(--radius-sm);background:var(--ouro-soft);color:var(--ouro-text)}
+
+/* Ícones dos indicadores: todos no mesmo tratamento, sem cores de categoria */
+.stat-icon{border-radius:var(--radius-sm)!important}
+.lavender,.mint,.peach,.blue{background:var(--ouro-soft)!important;color:var(--ouro-text)!important}
+.routine-symbol{background:var(--surface-sunken);color:var(--ink-muted);border-radius:var(--radius-sm)}
+
+/* Progresso: trilho fino, preenchimento em ouro */
+.track{background:var(--line-soft);border-radius:0;overflow:hidden}
+.track span{background:var(--ouro);border-radius:0}
+.chart-track{background:var(--surface-sunken);border-radius:0}
+.chart-track>div{background:var(--ouro);border-radius:0}
+.timer-ring{background:conic-gradient(var(--ouro) var(--timer-progress,0deg),var(--line-soft) 0)}
+#mini-timer button{background:var(--primary-bg);color:var(--on-primary);box-shadow:var(--shadow-float);border-radius:var(--radius-sm)}
+.focus-dot{background:var(--ouro)}
+
+/* Segmentados e abas */
+.finance-tabs button,.finance-subnav button,.segmented button,.focus-modes button{border-radius:var(--radius-sm)}
+.finance-tabs button.active,.finance-subnav button.active,.segmented button.active,.focus-modes button.active{background:var(--surface-raised);color:var(--ink);border-color:transparent;box-shadow:inset 0 -2px 0 var(--ouro)}
+.segmented,.focus-modes{background:var(--surface-sunken);border-radius:var(--radius-sm)}
+
+/* Calendário */
+.calendar-day{border-radius:var(--radius-sm)}
+.calendar-day.selected{background:var(--ouro-soft);border-color:var(--ouro)}
+.calendar-day.is-today .day-number{color:var(--ouro-text);font-weight:700}
+.calendar-count{background:var(--ouro-soft);color:var(--ouro-text);border-radius:var(--radius-sm)}
+
+/* Estados: Sangue só quando algo precisa gritar */
+.cash-out,.negative{color:var(--danger-text)}
+.cash-in,.positive{color:var(--ink)}
+.reminder-count{background:var(--hi-sangue);color:var(--hi-osso)}
+footer .local i,.local i{background:var(--ouro)}
+.empty strong{font-size:15px}
+[role=alert],.error{color:var(--danger-text)}
+
+/* Menu recolhido: só o símbolo */
+@media(min-width:721px){
+  html.nav-collapsed .brand-word{display:none}
+  html.nav-collapsed .brand{justify-content:center;padding:0}
+  html.nav-collapsed .nav-sep:after{display:none}
+}
+@media(max-width:720px){.heading h1{font-size:26px;line-height:32px;letter-spacing:.08em}}
+@media(prefers-reduced-motion:reduce){.primary,.secondary,.danger,.check{transition:none}}
+
+/* Telas de categoria: sem cores próprias; o ícone e o nome bastam */
+.focus-tip,.focus-clock-panel>.eyebrow{display:none!important}
+.workout-tags span,.workout-tags .badge{background:var(--surface-sunken);color:var(--ink-muted);border-radius:var(--radius-sm)}
+body[data-page=workouts] .stat-icon,body[data-page=workouts] .overview-stat .stat-icon{background:var(--ouro-soft)!important;color:var(--ouro-text)!important}
+body[data-page=routines] .routine-symbol{background:var(--surface-sunken);color:var(--ink-muted)}
+
+/* Resquícios do tema anterior (roxo, verde e pastéis) trazidos para a paleta */
+.chart-track>div{background:color-mix(in srgb,var(--ouro) 38%,var(--line-soft))}
+.chart-column.current .chart-track>div{background:var(--ouro)}
+.week-column.is-today{border-color:var(--ouro);background:var(--ouro-soft)}
+.week-task{border-left:2px solid var(--ouro);border-radius:var(--radius-sm)}
+.week-task:hover{border-color:var(--ouro)}
+.week-task-time{color:var(--ouro-text)}
+.week-ring{border-radius:var(--radius-sm)}
+.week-ring.complete{background:var(--done-bg);border-color:var(--done-bg);color:var(--on-done)}
+.week-ring.partial{background:radial-gradient(closest-side,var(--panel) 77%,transparent 80%),conic-gradient(var(--ouro) calc(var(--week-progress) * 1turn),var(--line-soft) 0);border-radius:50%}
+.week-today .week-ring{box-shadow:0 0 0 3px color-mix(in srgb,var(--ouro) 25%,transparent)}
+.note-card:nth-child(n){border-top:2px solid var(--ouro)}
+.note-card:nth-child(3n+2),.note-card:nth-child(3n+3){border-top-color:var(--line-strong)}
+.workspace-status i{background:var(--ouro)}
+.late{color:var(--danger-text)}
+.row-menu-items .delete-action{color:var(--danger-text)}
+.days input:checked+span{background:var(--done-bg);color:var(--on-done);border-color:var(--done-bg)}
+.empty-check{border-color:var(--line-strong);border-radius:var(--radius-sm)}
+.empty-check .ui-icon{color:var(--ink-muted)}
+#toast{background:var(--ink);color:var(--surface);border:1px solid var(--line-strong);border-left:2px solid var(--ouro);border-radius:var(--radius-sm)}
+.pair-logo{width:46px;height:auto;background:none;border-radius:0;margin-bottom:22px;color:var(--ink)}
+.pair-logo svg{width:100%;height:auto;display:block}
+.pair-logo .halo{fill:var(--halo)}.pair-logo .body{fill:currentColor}
+/* Finanças e planejamento */
+.cash-out,.balance-projection .cash-out{color:var(--danger-text)}
+.investment-color{color:var(--ouro-text)}
+.expense-bar{background:var(--hi-sangue)}
+.over-budget span{background:var(--hi-sangue)}
+.finance-paid{background:var(--surface-sunken);color:var(--ink-muted)}
+.finance-pending{background:var(--ouro-soft);color:var(--ouro-text)}
+.plan-events span.withdrawal,:root[data-theme=dark] .plan-events span.withdrawal{background:var(--danger-soft);color:var(--danger-text)}
+/* Integração Google: neutro, o logotipo do Google mantém as cores dele */
+.google-badge{background:var(--surface-sunken);color:var(--ink-muted);border-radius:var(--radius-sm)}
+.google-count,.google-mark{color:var(--ouro-text)}
+.google-info>small.error{color:var(--danger-text)}
+/* Inter é um pouco mais larga que a fonte anterior: números grandes encolhem nos cartões estreitos */
+@media(max-width:480px){.overview-number{font-size:24px;letter-spacing:-.03em}.overview-number small,.overview-number span{font-size:.6em}}

@@ -6,5 +6,5 @@
     document.documentElement.dataset.theme = theme;
     if (read('holy-nav-collapsed', false)) document.documentElement.classList.add('nav-collapsed');
     const meta = document.querySelector('meta[name=theme-color]');
-    if (meta) meta.content = theme === 'dark' ? '#14161c' : '#f7f8fa';
+    if (meta) meta.content = theme === 'dark' ? '#0E0D0D' : '#F6F3EE';
 })();
