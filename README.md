@@ -6,10 +6,10 @@
 
 **Um organizador pessoal para Windows que junta tarefas, rotinas, treinos, finanças e investimentos em um só lugar — com os dados no seu computador.**
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-5.0-6c59bc)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-5.0-C9A55A)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)
 ![Plataforma](https://img.shields.io/badge/plataforma-Windows-0078d4)
-![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-2f9e7a)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-0E0D0D)
 
 </div>
 
@@ -44,7 +44,7 @@ O Holy Planner nasceu para organizar uma rotina real: o que fazer hoje, os hábi
 - **Captura rápida (tecla Q):** escreva `pagar luz 180 dia 15`, `reunião sexta 14h` ou `supino 4x10 60kg` e o app entende o que é.
 - **Lembretes** com notificação do Windows ou do celular: tarefas, rotinas, contas que vencem, revisão de domingo.
 - **Celular e PWA:** use pelo navegador na mesma rede Wi-Fi (ou de qualquer lugar com Tailscale).
-- Tema claro e escuro, atalhos de teclado, backup em um clique.
+- Identidade visual Holy Insanity, com tema escuro (padrão) e claro, atalhos de teclado e backup em um clique.
 
 ## Capturas
 
@@ -60,13 +60,30 @@ O Holy Planner nasceu para organizar uma rotina real: o que fazer hoje, os hábi
 |---|---|---|
 | ![Treinos](docs/images/treinos.png) | ![Captura rápida](docs/images/captura-rapida.png) | <img src="docs/images/celular.png" alt="Celular" width="220"> |
 
+## Identidade visual
+
+A interface segue o manual da marca **Holy Insanity**: alto contraste, em que o preto e o osso fazem quase todo o trabalho, o ouro é a auréola e o vermelho só aparece quando algo precisa chamar atenção.
+
+| Cor | Hex | Uso no app |
+|---|---|---|
+| Preto Relíquia | `#0E0D0D` | Fundo do tema escuro; texto e botão principal no tema claro |
+| Osso | `#F2EEE6` | Texto e símbolo no tema escuro |
+| Pergaminho | `#F6F3EE` | Fundo do tema claro |
+| Ouro Auréola | `#C9A55A` | Destaques: item ativo do menu, progresso, concluídos, auréola do símbolo |
+| Sangue | `#9E1B2C` | Só alertas: prioridade alta, lembretes, despesas |
+| Cinza Brasa | `#5C5853` | Textos secundários |
+
+- **Tipografia:** Cinzel (títulos, sempre em maiúsculas), Inter (texto e números) e JetBrains Mono (cronômetro e atalhos). As três ficam em `frontend/fonts`, sem nada carregado da internet.
+- **Símbolo:** vetorizado do manual e embutido na interface; no escuro a auréola é dourada, no claro o símbolo é todo preto.
+- **Onde mudar:** tudo fica em `frontend/brand.css`, carregado por último. Os ícones do app saem de `frontend/app-icon.svg` com `python tools/generate_icons.py`.
+
 ## Como rodar
 
 **Requisitos:** Windows 10/11, [Python 3.10+](https://www.python.org/downloads/) e o Microsoft Edge WebView2 (já vem na maioria dos Windows).
 
 ```powershell
-git clone https://github.com/SEU-USUARIO/holy_planner.git
-cd holy_planner
+git clone https://github.com/Santo-Dante/HolyPlanner.git
+cd HolyPlanner
 scripts\instalar_windows.bat     # cria o .venv e instala as dependências
 scripts\iniciar_windows.bat      # abre o aplicativo
 ```
@@ -119,6 +136,8 @@ holy_planner/
 │   ├── investidor10.py    # Validação do link da carteira
 │   └── web_app.py         # Servidor local para navegador/celular (com pareamento)
 ├── frontend/              # Interface: HTML, CSS e JavaScript puro, sem build
+│   ├── brand.css          # Identidade visual Holy Insanity (cores, fontes, logo)
+│   └── fonts/             # Cinzel, Inter e JetBrains Mono embutidas
 ├── tests/                 # Testes Python (unittest) e JavaScript (Node)
 ├── scripts/               # .bat para instalar, abrir e gerar o executável
 ├── tools/                 # Prévia com dados fictícios e gerador de ícones
